@@ -1,0 +1,38 @@
+﻿// Public page calls a callable Cloud Function. No greeting records or codes live in this file.
+window.Auth = (() => {
+  const cleanUser = value => String(value || "")
+      .normalize("NFC").trim().toLowerCase().replace(/^@+/, "");
+
+  // Switch to true only while running the Firebase Emulator Suite locally.
+  const USE_EMULATOR = true;
+  const PROJECT_ID = "newyear-ddd0rn";
+  const REGION = "asia-southeast1";
+  const endpoint = USE_EMULATOR
+    ? `http://127.0.0.1:5001/${PROJECT_ID}/${REGION}/verifyAndGetGreeting`
+    : `https://${REGION}-${PROJECT_ID}.cloudfunctions.net/verifyAndGetGreeting`;
+
+  async function verify(username, code) {
+    const requestId = (window.crypto?.randomUUID)
+      ? window.crypto.randomUUID().replace(/-/g, "")
+      : `${Date.now().toString(36)}${Math.random().toString(36).slice(2)}`;
+
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        data: {username: cleanUser(username), code: String(code || ""), requestId},
+      }),
+    });
+
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok || payload.error) {
+      const error = new Error(payload.error?.message || "Backend request failed");
+      error.code = payload.error?.status || "unknown";
+      throw error;
+    }
+    return payload.result || {ok: false};
+  }
+
+  return {verify, cleanUser};
+})();
+

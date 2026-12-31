@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>สุขสันต์ปีใหม่ 2027 เพื่อนรัก</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600&family=Pixelify+Sans:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="scene" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<button id="sound" type="button" aria-pressed="false">เปิดเสียง</button>
+
+<main id="gate">
+  <header>
+    <p class="latin">วิหารอักษรลับ</p>
+    <h1>สุขสันต์ปีใหม่ 2027</h1>
+    <p class="for">คำอวยพรสำหรับเพื่อนรัก</p>
+    <p>เราเขียนคำอวยพรไว้ให้คุณโดยเฉพาะ ปลุกประตูแล้วเข้ามารับได้เลย</p>
+  </header>
+
+  <div class="temple">
+    <button id="moon" type="button" aria-label="ดวงจันทร์"></button>
+    <div class="roof"></div>
+    <div class="front">
+      <i class="torch"></i>
+      <div class="doorway">
+        <div class="leaf l"><span>ᚠ<br>ᛉ<br>ᚱ</span></div>
+        <div class="leaf r"><span>ᛟ<br>ᛞ<br>ᚹ</span></div>
+        <div class="seal">✦</div>
+      </div>
+      <i class="torch"></i>
+    </div>
+    <div class="steps"></div>
+  </div>
+
+  <section class="side">
+    <div class="slab"><blockquote class="tablet">ข้อความลับ คืออะไร ใครจะรู้
+คงจะอยู่ ในDM ที่พิมพ์หา
+ข้อความแทน ความรู้สึก ที่ออกมา
+ข้อความล่า สุดโหด กระโดดยิง</blockquote></div>
+
+    <form id="altar" novalidate>
+      <label for="user">ชื่อ Instagram ของคุณ</label>
+      <div class="slot"><b>@</b><input id="user" autocomplete="username" autocapitalize="none" spellcheck="false"></div>
+      <label for="code">รหัสลับ</label>
+      <div class="slot"><b>✧</b><input id="code" type="password" autocomplete="off"><button id="peek" type="button">ดู</button></div>
+      <p id="msg" role="alert"></p>
+      <button id="open" type="submit">ปลุกประตู</button>
+    </form>
+  </section>
+</main>
+
+<main id="chamber" hidden>
+  <p id="hello" tabindex="-1"></p>
+  <button id="seal" type="button">✦<small>แตะตราผนึกเพื่อคลี่คัมภีร์</small></button>
+  <h2>สุขสันต์ปีใหม่ เพื่อนรัก</h2>
+  <article id="scroll" hidden>
+    <div class="rod"></div>
+    <div class="unroll"><div><div class="paper"><p id="text" aria-hidden="true"></p><p id="full" class="sr"></p></div></div></div>
+    <div class="rod"></div>
+  </article>
+  <div class="actions">
+    <button id="skip" type="button" hidden>แสดงทั้งหมด</button>
+    <button id="leave" type="button">ผนึกประตูอีกครั้ง</button>
+  </div>
+</main>
+
+<script src="js/auth.js"></script>
+<script type="module" src="js/firebase.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/app.js"></script>
+<script src="js/scene.js"></script>
+</body>
+</html>

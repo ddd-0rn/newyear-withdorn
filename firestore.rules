@@ -1,0 +1,30 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /login_logs/{logId} {
+      allow create: if
+        request.resource.data.keys().hasAll([
+          'username',
+          'success',
+          'timestamp'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'username',
+          'success',
+          'timestamp'
+        ])
+        && request.resource.data.username is string
+        && request.resource.data.username.size() <= 80
+        && request.resource.data.success is bool
+        && request.resource.data.timestamp == request.time;
+
+      allow read, update, delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
