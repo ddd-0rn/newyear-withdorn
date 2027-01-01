@@ -40,14 +40,5 @@
     }, { passive: true });
 })();
 
-// New Year fireworks: now and then at the gate, a full show when the greeting opens.
-(() => {
-  const colors = ["#ffd166", "#4ef2c2", "#ff7a59", "#fff4d0", "#e09f3e"];
-  const boom = () => !document.hidden && FX.burst(innerWidth * (.1 + Math.random() * .8),
-    innerHeight * (.08 + Math.random() * .35), 60, colors[Math.random() * colors.length | 0]);
-  const chamber = document.getElementById("chamber");
-  const show = n => { for (let i = 0; i < n; i++) setTimeout(boom, i * 380); };
-  setInterval(() => chamber.hidden && boom(), 3500);
-  new MutationObserver(() => !chamber.hidden && show(14)).observe(chamber, { attributeFilter: ["hidden"] });
-  document.getElementById("seal").addEventListener("click", () => show(8));
-})();
+
+// New Year fireworks — ปิดแบ้สจ้า
